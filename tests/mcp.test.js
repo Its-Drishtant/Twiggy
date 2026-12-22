@@ -91,7 +91,7 @@ before(async () => {
     )
   ).data.token;
   client = new Client({
-    name: "drishatnt -integration-tests",
+    name: "twiggy -integration-tests",
     version: "1.0.0",
   });
   await client.connect(

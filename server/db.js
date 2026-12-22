@@ -1,7 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
-const path = process.env.DATABASE_PATH || "runtime/drishatnt .sqlite";
+const path = process.env.DATABASE_PATH || "runtime/twiggy .sqlite";
 if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
 export const db = new DatabaseSync(path);
 db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;

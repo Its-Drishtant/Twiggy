@@ -50,11 +50,9 @@ const allowedOrigins = new Set([publicOrigin, `http://127.0.0.1:${port}`]);
 app.use((req, res, next) => {
   const origin = req.headers.origin;
   if (origin && !allowedOrigins.has(origin)) {
-    return res
-      .status(403)
-      .json({
-        error: { code: "ORIGIN_DENIED", message: "Origin is not allowed" },
-      });
+    return res.status(403).json({
+      error: { code: "ORIGIN_DENIED", message: "Origin is not allowed" },
+    });
   }
   next();
 });
@@ -282,25 +280,23 @@ if (!process.argv.includes("--dev") && existsSync("dist/index.html")) {
 app.use((e, req, res, next) => {
   if (res.headersSent) return next(e);
   const validation = e instanceof z.ZodError;
-  res
-    .status(validation ? 400 : e.status || 500)
-    .json({
-      error: {
-        code: validation ? "VALIDATION_ERROR" : e.code || "INTERNAL_ERROR",
-        message: validation
-          ? e.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")
-          : e.status
-            ? e.message
-            : "Unexpected server error",
-      },
-    });
+  res.status(validation ? 400 : e.status || 500).json({
+    error: {
+      code: validation ? "VALIDATION_ERROR" : e.code || "INTERNAL_ERROR",
+      message: validation
+        ? e.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")
+        : e.status
+          ? e.message
+          : "Unexpected server error",
+    },
+  });
   if (!validation && !e.status) console.error(e.message);
 });
 const timer = setInterval(simulate, 1000);
 timer.unref();
 const server = app.listen(port, process.env.HOST || "127.0.0.1", () =>
   console.log(
-    `drishatnt  Genie: http://localhost:${port} · ${process.env.LLM_API_KEY ? "LLM" : "offline"} mode`,
+    `twiggy  Genie: http://localhost:${port} · ${process.env.LLM_API_KEY ? "LLM" : "offline"} mode`,
   ),
 );
 process.on("SIGTERM", () => server.close(() => process.exit(0)));

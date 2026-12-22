@@ -153,7 +153,7 @@ export function runTool(user, name, args) {
 }
 export function makeMcp(user) {
   const server = new McpServer({
-    name: "drishatnt -commerce",
+    name: "twiggy -commerce",
     version: "1.0.0",
   });
   for (const [name, d] of Object.entries(definitions))

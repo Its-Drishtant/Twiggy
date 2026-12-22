@@ -1,4 +1,4 @@
-# drishatnt & Genie
+# twiggy & Genie
 
 A working local food-commerce app seeded with the supplied **120 restaurants, 3,000 dishes and 40 intents**. Includes a persistent SQLite backend, authenticated Streamable HTTP MCP server, React frontend, offline ordering agent, optional Gemini integration and optional Google sign-in.
 
@@ -70,7 +70,7 @@ You must perform these setup steps yourself; this project does not create creden
 
 Only `openid email` scopes are requested. No Gmail, Drive or Calendar access, refresh token or offline Google access is requested. The server uses authorization-code flow with PKCE, single-use state, a browser-bound HttpOnly cookie, nonce and verified ID-token claims. Signing keys are fetched only from Google's fixed HTTPS JWKS endpoint; RS256 verification uses Node's built-in crypto implementation. No additional package was installed for Google sign-in.
 
-Users are keyed by Google's stable `sub`, not by email. **Existing accounts are never automatically linked by matching email.** An email collision asks the person to use their existing email/password login. Google tokens are discarded after validation; an expiring, single-use HttpOnly handoff cookie exchanges for a normal drishatnt session. No bearer token appears in a redirect URL.
+Users are keyed by Google's stable `sub`, not by email. **Existing accounts are never automatically linked by matching email.** An email collision asks the person to use their existing email/password login. Google tokens are discarded after validation; an expiring, single-use HttpOnly handoff cookie exchanges for a normal twiggy session. No bearer token appears in a redirect URL.
 
 See Google's [OpenID Connect server-flow documentation](https://developers.google.com/identity/openid-connect/openid-connect). Automated validation and account-isolation tests pass; the live Google consent flow still requires your credentials and a manual smoke test.
 

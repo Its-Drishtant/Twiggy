@@ -174,7 +174,7 @@ export function mountGoogleAuth(app, limiter) {
       verifier,
       Date.now() + 10 * 60000,
     );
-    res.cookie("drishatnt _oauth_state", state, cookieOptions());
+    res.cookie("twiggy _oauth_state", state, cookieOptions());
     const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     url.search = new URLSearchParams({
       client_id: process.env.GOOGLE_CLIENT_ID,
@@ -195,13 +195,13 @@ export function mountGoogleAuth(app, limiter) {
       if (!googleEnabled())
         fail("GOOGLE_NOT_CONFIGURED", "Google is not configured", 503);
       const state = typeof req.query.state === "string" ? req.query.state : "";
-      if (!state || state !== cookie(req, "drishatnt _oauth_state"))
+      if (!state || state !== cookie(req, "twiggy _oauth_state"))
         fail("GOOGLE_INVALID_STATE", "Sign-in state mismatch", 401);
       const flow = db
         .prepare("SELECT * FROM oauth_flows WHERE state=?")
         .get(digest(state));
       db.prepare("DELETE FROM oauth_flows WHERE state=?").run(digest(state));
-      res.clearCookie("drishatnt _oauth_state", cookieOptions());
+      res.clearCookie("twiggy _oauth_state", cookieOptions());
       if (
         !flow ||
         flow.expires < Date.now() ||
@@ -247,13 +247,13 @@ export function mountGoogleAuth(app, limiter) {
         userId,
         Date.now() + 60000,
       );
-      res.cookie("drishatnt _oauth_handoff", handoff, {
+      res.cookie("twiggy _oauth_handoff", handoff, {
         ...cookieOptions(),
         maxAge: 60000,
       });
       res.redirect("/?google=success");
     } catch (e) {
-      res.clearCookie("drishatnt _oauth_state", cookieOptions());
+      res.clearCookie("twiggy _oauth_state", cookieOptions());
       const code = ["GOOGLE_EMAIL_EXISTS", "GOOGLE_CANCELLED"].includes(e.code)
         ? e.code
         : "GOOGLE_SIGNIN_FAILED";
@@ -262,7 +262,7 @@ export function mountGoogleAuth(app, limiter) {
   });
   app.post("/api/auth/google/session", limiter, (req, res) => {
     res.set("Cache-Control", "no-store");
-    const handoff = cookie(req, "drishatnt _oauth_handoff");
+    const handoff = cookie(req, "twiggy _oauth_handoff");
     const row = db
       .prepare("SELECT * FROM oauth_handoffs WHERE id=?")
       .get(digest(handoff));
@@ -273,7 +273,7 @@ export function mountGoogleAuth(app, limiter) {
         401,
       );
     db.prepare("DELETE FROM oauth_handoffs WHERE id=?").run(digest(handoff));
-    res.clearCookie("drishatnt _oauth_handoff", cookieOptions());
+    res.clearCookie("twiggy _oauth_handoff", cookieOptions());
     res.json({ token: issueToken(row.user_id) });
   });
 }
