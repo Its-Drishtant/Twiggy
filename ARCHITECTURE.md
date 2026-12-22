@@ -22,7 +22,7 @@ The model proposes tool calls; it cannot override commerce policy. The authentic
 
 Catalogue descriptions are untrusted and omitted from tool results. The dataset's structured diet/allergen labels drive policy. No claim is made about real restaurant cross-contact or the completeness of the supplied labels.
 
-The browser receives only its Twiggy bearer session, held in sessionStorage. It never receives a Gemini key or Google client secret. CSP, same-origin checks, input validation and rate limits reduce exposure. A future production session design should consider HttpOnly cookie sessions for the web UI and OAuth-based token issuance for third-party MCP clients. No general-purpose XSS immunity is claimed.
+The browser receives only its drishatnt bearer session, held in sessionStorage. It never receives a Gemini key or Google client secret. CSP, same-origin checks, input validation and rate limits reduce exposure. A future production session design should consider HttpOnly cookie sessions for the web UI and OAuth-based token issuance for third-party MCP clients. No general-purpose XSS immunity is claimed.
 
 ## Storage and concurrency
 
@@ -54,7 +54,7 @@ Gemini uses OpenAI-compatible streaming chat completions and Zod-derived tool sc
 
 Authorization code + PKCE S256, 10-minute one-time state bound to an HttpOnly SameSite cookie, and a nonce. The callback exchanges the code server-side, validates the ID-token signature through Node crypto and Google's fixed JWKS endpoint, then checks issuer, audience/authorized party, time claims, verified email and nonce. Google `sub` maps to a stable user ID. Email collisions are refused rather than silently linked.
 
-The callback does not place a Twiggy token in a URL. A 60-second, single-use HttpOnly handoff cookie allows the same-origin frontend to obtain its ordinary bearer session. Only `openid email` is requested. Google API tokens are not persisted. Live Google account consent is not automated by the tests.
+The callback does not place a drishatnt token in a URL. A 60-second, single-use HttpOnly handoff cookie allows the same-origin frontend to obtain its ordinary bearer session. Only `openid email` is requested. Google API tokens are not persisted. Live Google account consent is not automated by the tests.
 
 ## Delivery and evaluation
 

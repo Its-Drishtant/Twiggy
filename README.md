@@ -1,4 +1,4 @@
-# Twiggy & Genie
+# drishatnt & Genie
 
 A working local food-commerce app seeded with the supplied **120 restaurants, 3,000 dishes and 40 intents**. Includes a persistent SQLite backend, authenticated Streamable HTTP MCP server, React frontend, offline ordering agent, optional Gemini integration and optional Google sign-in.
 
@@ -70,7 +70,7 @@ You must perform these setup steps yourself; this project does not create creden
 
 Only `openid email` scopes are requested. No Gmail, Drive or Calendar access, refresh token or offline Google access is requested. The server uses authorization-code flow with PKCE, single-use state, a browser-bound HttpOnly cookie, nonce and verified ID-token claims. Signing keys are fetched only from Google's fixed HTTPS JWKS endpoint; RS256 verification uses Node's built-in crypto implementation. No additional package was installed for Google sign-in.
 
-Users are keyed by Google's stable `sub`, not by email. **Existing accounts are never automatically linked by matching email.** An email collision asks the person to use their existing email/password login. Google tokens are discarded after validation; an expiring, single-use HttpOnly handoff cookie exchanges for a normal Twiggy session. No bearer token appears in a redirect URL.
+Users are keyed by Google's stable `sub`, not by email. **Existing accounts are never automatically linked by matching email.** An email collision asks the person to use their existing email/password login. Google tokens are discarded after validation; an expiring, single-use HttpOnly handoff cookie exchanges for a normal drishatnt session. No bearer token appears in a redirect URL.
 
 See Google's [OpenID Connect server-flow documentation](https://developers.google.com/identity/openid-connect/openid-connect). Automated validation and account-isolation tests pass; the live Google consent flow still requires your credentials and a manual smoke test.
 
@@ -88,16 +88,16 @@ Every call creates a **fresh user** and returns exactly `{"token":"..."}`. Suppo
 
 In an already available MCP Inspector or a compatible client, select Streamable HTTP, use the `/mcp` URL and add `Authorization: Bearer <your token>`. No Inspector package is installed by this project. The automated integration suite connects with the **official MCP Client**, initializes the protocol, lists schemas and exercises all commerce operations over HTTP. Claude/Cursor/Inspector UI interoperability has not been manually verified.
 
-| Tool | Important inputs |
-| --- | --- |
+| Tool                 | Important inputs                                                                   |
+| -------------------- | ---------------------------------------------------------------------------------- |
 | `search_restaurants` | cuisine, city, diet, query, max_price, min_rating, max_eta, spice range, allergens |
-| `get_menu` | restaurant_id |
-| `add_to_cart` | dish_id, quantity, operation: add/set/remove, optional constraints |
-| `view_cart` | none |
-| `preview_order` | none; returns confirmation_id, expiry and approval_url |
-| `place_order` | confirmation_id, optional idempotency_key |
-| `track_order` | order_id |
-| `cancel_order` | order_id |
+| `get_menu`           | restaurant_id                                                                      |
+| `add_to_cart`        | dish_id, quantity, operation: add/set/remove, optional constraints                 |
+| `view_cart`          | none                                                                               |
+| `preview_order`      | none; returns confirmation_id, expiry and approval_url                             |
+| `place_order`        | confirmation_id, optional idempotency_key                                          |
+| `track_order`        | order_id                                                                           |
+| `cancel_order`       | order_id                                                                           |
 
 Pass explicit request constraints in `add_to_cart.constraints`, e.g. `{"max_total":300,"max_eta":30,"allergens":["peanut"]}`. Constraints are persisted and validated again at checkout. Search prices are per dish; cart limits are total payable amounts. Profile safety cannot be relaxed by tool arguments.
 
